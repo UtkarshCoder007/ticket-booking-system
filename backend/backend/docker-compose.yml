@@ -59,14 +59,14 @@ services:
       - "8080:8080"
       - "5005:5005"
     environment:
-      - DB_URL=jdbc:mysql://mysql:3306/ticketblitz_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
-      - DB_USERNAME=root
-      - DB_PASSWORD=root
-      - KAFKA_SERVERS=kafka:29092
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
-      - SEAT_CACHE_WARM_ON_STARTUP=true
-      - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+      DB_URL: ${DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      KAFKA_SERVERS: ${KAFKA_SERVERS}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      SEAT_CACHE_WARM_ON_STARTUP: ${SEAT_CACHE_WARM_ON_STARTUP}
+      JAVA_TOOL_OPTIONS: ${JAVA_TOOL_OPTIONS}
     depends_on:
       mysql:
         condition: service_healthy
